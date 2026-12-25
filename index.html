@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Travel outward from the Sun to Pluto through a scroll-driven tour of the solar system.">
+<meta name="theme-color" content="#090c17">
+<title>Solar System Atlas</title>
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="journey.css">
+<script src="models.js" defer></script>
+<script src="atlas.js" defer></script>
+<script src="journey.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">✷</span> Solar System Atlas</a>
+  <a class="source" href="#explorer">Explore models</a>
+</header>
+<main>
+  <section class="journey" aria-label="A journey through the solar system">
+    <div class="journey-stage">
+      <div class="starfield" aria-hidden="true"></div>
+      <div class="journey-visual" role="img" aria-label="Simplified 3D model of the Sun">
+        <div class="orbit-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="journey-models" aria-hidden="true"></div>
+      </div>
+      <div class="journey-reading">
+        <p class="journey-category">Our star</p>
+        <h1 class="journey-name">The Sun</h1>
+        <p class="journey-fact">Our journey begins at the star that gives the solar system its light and holds it together with gravity.</p>
+        <p class="journey-distance"><span>Starting point</span><strong>Center of the solar system</strong></p>
+      </div>
+      <div class="journey-controls">
+        <button type="button" class="journey-prev" aria-label="Previous stop" disabled><span aria-hidden="true">−</span></button>
+        <ol class="journey-stops" aria-label="Journey stops"></ol>
+        <button type="button" class="journey-next">Next <span>Mercury</span></button>
+        <p class="journey-hint">Swipe up or scroll to travel outward</p>
+        <p class="sr journey-announcement" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <div class="frame" id="explorer">
+  <div class="intro">
+    <h2>Explore the models</h2>
+    <p>Choose a planet or Pluto and rotate its model for a closer look.</p>
+  </div>
+  <nav class="worlds" aria-label="Choose a world"></nav>
+  <section class="field" id="world" aria-label="Selected world">
+    <div class="reading">
+      <p class="category" id="category"></p>
+      <h2 id="name"></h2>
+      <p class="description" id="description"></p>
+      <dl class="facts">
+        <div><dt>Diameter</dt><dd id="diameter"></dd></div>
+        <div><dt>Distance from Sun</dt><dd id="distance"></dd></div>
+        <div><dt>One year lasts</dt><dd id="year"></dd></div>
+      </dl>
+      <div class="stepper">
+        <button type="button" id="previous" aria-label="Previous world">Previous</button>
+        <button type="button" id="next" aria-label="Next world">Next</button>
+      </div>
+      <p class="sr" id="announcement" aria-live="polite"></p>
+    </div>
+    <figure class="view">
+      <div class="grid" aria-hidden="true"></div>
+      <canvas id="portrait" role="img"></canvas>
+      <figcaption class="model-controls">
+        <span>Drag to rotate</span>
+        <div>
+          <button type="button" id="rotate-left">Rotate left</button>
+          <button type="button" id="rotate-right">Rotate right</button>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <footer><span>Worlds listed by average distance from the Sun. Models shown at varying scales.</span><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA planetary data</a></footer>
+  </div>
+</main>
+</body>
+</html>
